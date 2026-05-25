@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running Pace Planner MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Running Pace Planner</h1>
+      <p>Prototipo: carga GPX o actividad sin GPX y sigue tu ritmo real en cada km.</p>
+    </header>
+
+    <section class="panel" id="setupPanel">
+      <div class="mode-select">
+        <button id="gpxModeBtn" class="mode-btn active">Con GPX</button>
+        <button id="manualModeBtn" class="mode-btn">Sin GPX</button>
+      </div>
+
+      <div id="gpxMode" class="mode-panel">
+        <label class="field">
+          <span>Archivo GPX</span>
+          <input id="gpxFileInput" type="file" accept=".gpx" />
+        </label>
+        <div id="gpxSummary" class="summary-box hidden"></div>
+      </div>
+
+      <div id="manualMode" class="mode-panel hidden">
+        <label class="field">
+          <span>Distancia total (km)</span>
+          <input id="manualDistance" type="number" min="0.5" step="0.1" value="5" />
+        </label>
+        <label class="field">
+          <span>Kilómetros / segmentos</span>
+          <input id="manualSegments" type="number" min="1" step="1" value="5" />
+        </label>
+        <button id="createManualPlanBtn" class="secondary-btn">Crear plan por km</button>
+        <div id="manualPlanInputs" class="manual-plan hidden"></div>
+      </div>
+
+      <div class="goal-panel">
+        <h2>Objetivo</h2>
+        <label class="field-inline">
+          <input type="radio" name="goalType" value="duration" checked />
+          <span>Duración total</span>
+        </label>
+        <label class="field-inline">
+          <input type="radio" name="goalType" value="pace" />
+          <span>Ritmo medio</span>
+        </label>
+        <div id="durationInput" class="field">
+          <span>Duración objetivo (mm:ss)</span>
+          <input id="goalDuration" type="text" placeholder="35:00" value="35:00" />
+        </div>
+        <div id="paceInput" class="field hidden">
+          <span>Ritmo objetivo (mm:ss / km)</span>
+          <input id="goalPace" type="text" placeholder="06:00" value="06:00" />
+        </div>
+      </div>
+
+      <div class="field">
+        <span>Tolerancia por km</span>
+        <input id="toleranceSeconds" type="number" min="0" step="1" value="10" />
+        <span class="small">segundos</span>
+      </div>
+
+      <div class="actions">
+        <button id="generatePlanBtn" class="primary-btn">Generar plan</button>
+        <button id="startRunBtn" class="primary-btn disabled" disabled>Iniciar carrera</button>
+      </div>
+
+      <div id="planPreview" class="plan-preview hidden"></div>
+      <div id="runSummary" class="run-history hidden"></div>
+      <div id="runHistoryList" class="run-history hidden"></div>
+    </section>
+
+    <section class="panel hidden" id="runPanel">
+      <h2>Seguimiento en vivo</h2>
+      <div class="status-card">
+        <div>
+          <strong>Distancia</strong>
+          <span id="runDistance">0.00 km</span>
+        </div>
+        <div>
+          <strong>Tiempo</strong>
+          <span id="runTime">00:00</span>
+        </div>
+        <div>
+          <strong>Ritmo real</strong>
+          <span id="runPace">--:--</span>
+        </div>
+      </div>
+
+      <div class="segment-card">
+        <div>
+          <strong>Km actual</strong>
+          <span id="currentSegment">0 / 0</span>
+        </div>
+        <div>
+          <strong>Ritmo objetivo</strong>
+          <span id="targetPace">--:--</span>
+        </div>
+        <div>
+          <strong>Estado</strong>
+          <span id="segmentStatus" class="status-badge gray">Esperando GPS</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="finishRunBtn" class="secondary-btn">Finalizar carrera</button>
+      </div>
+
+      <div id="runHistory" class="run-history hidden"></div>
+    </section>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
